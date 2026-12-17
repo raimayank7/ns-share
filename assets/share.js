@@ -6,7 +6,7 @@
 (function () {
   'use strict';
   var NS = window.NS, $ = NS.$, $$ = NS.$$, esc = NS.esc, t = function (k, v) { return NS.t(k, v); }, C = window.NSShareCore, B = window.NSBooks, V = window.NSShareView;
-  var VIEW = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? 'http://' + location.hostname + ':' + (window.NS_VIEW_PORT || 8896) + '/' : 'https://view.niveshsahayak.in/';
+  var VIEW = (/^(localhost|127\.0\.0\.1)$/.test(location.hostname) && !/^4710\d$/.test(location.port)) ? 'http://' + location.hostname + ':' + (window.NS_VIEW_PORT || 8896) + '/' : 'https://view.niveshsahayak.in/';
   var TABS = ['stmt', 'cat', 'rcpt', 'loy', 'staff', 'order'];
   var root, tab = 'stmt', bizs = [], docs = [], items = [], biz = null, S = {}, LOY = { prog: { title: '', goal: 10, reward: '', terms: '' }, cards: [], fb: { ask: '', review: '', wa: '' } }, ST = {}, made = null;
 
@@ -141,7 +141,7 @@
         po.items.map(function (r) { return '<tr><td>' + esc(r.desc) + '</td><td class="n">' + r.qty + ' ' + esc(r.unit) + '</td><td class="n">' + NS.money(r.rate) + '</td><td class="n">' + NS.money(r.amount) + '</td></tr>'; }).join('') + '</tbody></table></div>' +
         '<div class="fg"><div><label class="gt-lbl" for="o-gst">' + esc(t('sh.or.gst')) + '</label>' + sel('o-gst', [[0, '0%'], [5, '5%'], [12, '12%'], [18, '18%'], [28, '28%']], ST.gst == null ? 18 : ST.gst) + '</div></div><div class="row"><button type="button" class="btn primary" data-odraft>' + esc(t('sh.or.draft')) + '</button></div><p class="soft">' + esc(t('sh.or.note')) + '</p>' + (ST.draftId ? '<p class="ok-note">' + esc(t('sh.or.done')) + ' <a class="btn sm" href="' + esc(siteUrl('sales-order') + '?open=' + ST.draftId) + '">' + esc(t('sh.or.open')) + '</a></p>' : '') : '<p class="note">' + esc(t('sh.or.empty')) + '</p>') : '') + '</div>';
   }
-  function siteUrl(s) { var x = ((window.NS_CFG && NS_CFG.tools) || []).filter(function (a) { return a[0] === s; })[0]; return /^(localhost|127\.0\.0\.1)$/.test(location.hostname) && x ? 'http://localhost:' + x[4] + '/' : 'https://' + (x ? x[1] : s + '.niveshsahayak.in') + '/'; }
+  function siteUrl(s) { var x = ((window.NS_CFG && NS_CFG.tools) || []).filter(function (a) { return a[0] === s; })[0]; return (/^(localhost|127\.0\.0\.1)$/.test(location.hostname) && !/^4710\d$/.test(location.port)) && x ? 'http://localhost:' + x[4] + '/' : 'https://' + (x ? x[1] : s + '.niveshsahayak.in') + '/'; }
 
   /* ---------- result ---------- */
   function sizeNote(sz) { return sz.chat ? t('sh.sz.ok', { n: sz.len }) : sz.cut ? t('sh.sz.cut', { n: sz.len }) : t('sh.sz.file', { n: sz.len }); }
